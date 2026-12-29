@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jie Wen — Control Theory &amp; Artificial Intelligence</title>
+<meta name="description" content="Jie Wen, Associate Professor at North University of China. Research on control of stochastic quantum systems and prognostics and health management of lithium-ion batteries." />
+<meta name="author" content="Jie Wen" />
+<meta name="theme-color" content="#f5f7fb" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Jie Wen — Associate Professor, North University of China" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:title" content="Jie Wen — Control Theory & Artificial Intelligence" />
+<meta property="og:description" content="Associate Professor, School of Electrical and Control Engineering, North University of China. Quantum systems control and battery prognostics." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312327d'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23fbfaf7' text-anchor='middle'%3EJW%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+
+<style>
+/* ============================================================
+   Self-hosted fonts (SIL Open Font License) — no external CDN
+   ============================================================ */
+@font-face{font-family:"Newsreader";src:url("assets/fonts/newsreader.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/newsreader-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* ============================================================
+   Design tokens
+   ============================================================ */
+:root{
+  --paper:#f5f7fb;
+  --surface:#ffffff;
+  --ink:#0d1729;
+  --ink-soft:#232e45;
+  --muted:#666f82;
+  --line:#e4e8f1;
+  --line-2:#d4dae7;
+  --accent:#1d4ed8;
+  --accent-strong:#12327d;
+  --accent-bright:#3b82f6;
+  --accent-soft:#e8effd;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --maxw:1180px;
+  --pad:36px;
+  --r:18px;
+  --r-sm:12px;
+  --sh-sm:0 1px 2px rgba(13,23,41,.05),0 8px 22px -16px rgba(13,23,41,.22);
+  --sh:0 1px 2px rgba(13,23,41,.04),0 18px 44px -28px rgba(13,23,41,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.65;font-weight:400;
+  background:
+    radial-gradient(1000px 560px at 92% -12%,rgba(59,130,246,.11),transparent 65%),
+    radial-gradient(820px 480px at -8% 8%,rgba(29,78,216,.07),transparent 62%),
+    var(--paper);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(29,78,216,.16)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+img{max-width:100%;display:block}
+sup{font-size:.62em;line-height:0}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.section{padding:80px 0;position:relative}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),rgba(228,232,241,0))}
+.sec-num{
+  flex:none;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent);
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;display:grid;place-items:center;
+}
+.sec-title{font-family:var(--sans);font-weight:600;font-size:clamp(29px,3.5vw,40px);line-height:1.1;letter-spacing:-.04em}
+.sec-lead{max-width:64ch;color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:38px}
+.kicker{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.hair{height:1px;background:var(--line);border:0;margin:0}
+
+/* ============================================================
+   Floating top bar
+   ============================================================ */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;padding:14px 20px;pointer-events:none}
+.topbar-in{
+  pointer-events:auto;max-width:var(--maxw);margin:0 auto;height:58px;padding:0 10px 0 12px;
+  display:flex;align-items:center;gap:20px;border-radius:999px;
+  background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:0 1px 2px rgba(13,23,41,.04),0 16px 40px -26px rgba(13,23,41,.3);
+  transition:background .3s ease,box-shadow .3s ease;
+}
+.topbar.scrolled .topbar-in{background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(13,23,41,.06),0 18px 46px -22px rgba(13,23,41,.32)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#2563eb,#0b1b45);font-size:10.5px;font-weight:600;letter-spacing:.02em;
+}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.nav{margin-left:auto;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap;padding:8px 13px;border-radius:999px;
+  transition:color .2s ease,background .2s ease;
+}
+.nav a:hover{color:var(--ink);background:rgba(13,23,41,.05)}
+.nav a.active{color:#fff;background:var(--ink)}
+.top-cta{
+  flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;
+  padding:8px 15px;border-radius:999px;border:1px solid var(--line-2);background:#fff;transition:.2s ease;
+}
+.top-cta:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.lang-btn{
+  flex:none;font-family:var(--sans);font-size:12px;font-weight:500;padding:8px 12px;border-radius:999px;
+  border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;transition:.2s ease;
+}
+.lang-btn:hover{color:var(--accent);background:var(--accent-soft)}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{position:relative;padding:164px 0 88px;overflow:hidden}
+.hero-art{position:absolute;right:-30px;top:104px;width:660px;opacity:.85;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(320px,.8fr);gap:60px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;margin-bottom:26px;padding:6px 13px 6px 11px;border-radius:999px;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--accent-strong);
+  background:rgba(255,255,255,.72);border:1px solid rgba(29,78,216,.16);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-bright);box-shadow:0 0 0 3px rgba(59,130,246,.16)}
+h1.hero-name{
+  font-family:var(--sans);font-weight:600;font-size:clamp(54px,9.2vw,108px);
+  line-height:.94;letter-spacing:-.055em;margin-left:-4px;
+}
+.hero-role{margin-top:28px;font-size:clamp(16px,1.5vw,18.5px);color:var(--ink-soft);max-width:46ch;line-height:1.6;font-weight:400}
+.hero-role strong{font-weight:600}
+.hero-lead{margin-top:16px;color:var(--muted);max-width:52ch;font-size:15px;line-height:1.85}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:.01em;
+  padding:11px 20px;border-radius:999px;border:1px solid var(--line-2);background:#fff;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease,border-color .2s ease;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--sh-sm);border-color:var(--ink)}
+.btn-primary{color:#fff;border-color:transparent;background:linear-gradient(135deg,#2563eb,#12327d);box-shadow:0 8px 20px -12px rgba(18,50,125,.75)}
+.btn-primary:hover{background:linear-gradient(135deg,#3b82f6,#12327d);border-color:transparent;box-shadow:0 12px 26px -12px rgba(18,50,125,.7)}
+.btn .arw{font-size:13px;opacity:.85}
+
+.hero-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.facts-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.facts-ava{
+  width:96px;height:120px;flex:none;border-radius:14px;object-fit:cover;object-position:50% 18%;
+  background:#eef2fa;border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 1px 2px rgba(13,23,41,.05),0 10px 22px -14px rgba(13,23,41,.45);
+}
+.facts-id{min-width:0}
+.facts-name{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
+.facts-head .facts-label{margin-bottom:0}
+
+.facts{
+  position:relative;padding:24px 24px 20px;border-radius:22px;
+  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--sh);
+}
+.facts-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.facts-row{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid rgba(228,232,241,.8);font-size:12.8px;line-height:1.5}
+.facts-row:last-of-type{border-bottom:0}
+.facts-k{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.facts-v{color:var(--ink-soft)}
+.facts-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(228,232,241,.8)}
+.chip-link{
+  font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--accent-strong);
+  background:#f2f6fe;border:1px solid #dfe7f9;padding:5px 11px;border-radius:999px;transition:.2s ease;
+}
+.chip-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:56px}
+.strip-cell{
+  display:flex;flex-direction:column;gap:3px;padding:16px 18px;border-radius:16px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(13,23,41,.03);
+}
+.strip-n{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.035em}
+.strip-l{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+
+/* ============================================================
+   About
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.about-grid .aside-block + .aside-block{margin-top:0}
+.prose{max-width:66ch}
+.prose p{font-size:16px;line-height:1.9;color:var(--ink-soft);margin-bottom:18px}
+.prose p:last-child{margin-bottom:0}
+.prose .drop{float:none;font:inherit;color:inherit;padding:0}
+.aside-block{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(13,23,41,.03)}
+.aside-block + .aside-block{margin-top:14px}
+.aside-h{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.aside-list{display:flex;flex-direction:column;gap:11px}
+.aside-list li{font-size:13.5px;line-height:1.55;color:var(--ink-soft);padding-left:14px;position:relative}
+.aside-list li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent-bright);opacity:.7}
+.aside-list .yr{color:var(--muted);font-size:12px}
+
+/* ============================================================
+   Research
+   ============================================================ */
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.research-card{
+  background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:var(--r);
+  padding:32px 30px 28px;box-shadow:0 1px 2px rgba(13,23,41,.03);
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.research-card:hover{transform:translateY(-3px);box-shadow:var(--sh);background:#fff}
+.rc-num{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:999px;margin-bottom:18px}
+.rc-title{font-size:23px;line-height:1.25;font-weight:600;letter-spacing:-.025em;margin-bottom:12px}
+.rc-text{font-size:14.5px;line-height:1.85;color:var(--muted);margin-bottom:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:4px 10px;border:1px solid #e2e8f4;border-radius:999px;color:var(--ink-soft);background:#f6f9ff}
+.rc-list{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.rc-list li{font-size:13px;color:var(--ink-soft);padding-left:16px;position:relative;line-height:1.6}
+.rc-list li::before{content:"→";position:absolute;left:0;top:0;color:var(--accent-bright);font-size:11px}
+.toolkit{
+  margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;font-size:12.5px;color:var(--muted);
+  background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:16px 20px;
+}
+.toolkit b{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:9.5px;color:var(--accent)}
+
+/* ============================================================
+   Publications
+   ============================================================ */
+.pub-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:36px}
+.ps-cell{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:16px;padding:18px 20px}
+.ps-n{font-size:32px;font-weight:600;line-height:1;letter-spacing:-.04em}
+.ps-n small{font-size:14px;color:var(--accent);vertical-align:top;margin-left:2px}
+.ps-l{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:7px;line-height:1.5}
+
+.pub-layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:40px;align-items:start}
+.pub-side{
+  position:sticky;top:92px;display:flex;flex-direction:column;gap:18px;
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh-sm);
+}
+.search{position:relative}
+.search input{
+  width:100%;font-family:var(--sans);font-size:13px;color:var(--ink);background:#f6f8fd;
+  border:1px solid var(--line);border-radius:11px;padding:10px 12px 10px 34px;outline:none;transition:.2s ease;
+}
+.search input:focus{background:#fff;border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--muted)}
+.filter-group{display:flex;flex-direction:column;gap:7px}
+.seg{display:flex;gap:2px;background:#f3f6fc;border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{
+  flex:1;border:0;background:transparent;font-family:var(--sans);font-size:11px;font-weight:500;
+  letter-spacing:.02em;color:var(--muted);padding:7px 4px;border-radius:9px;cursor:pointer;transition:.18s ease;
+}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(13,23,41,.1)}
+.years{display:flex;flex-wrap:wrap;gap:5px}
+.years button{
+  border:1px solid var(--line);background:#fff;color:var(--muted);font-family:var(--mono);font-size:10.5px;
+  padding:4px 8px;border-radius:999px;cursor:pointer;transition:.16s ease;
+}
+.years button:hover{border-color:var(--line-2);color:var(--ink)}
+.years button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pub-count{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.pub-count b{font-weight:600;color:var(--ink)}
+.foot-note{font-size:11px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
+
+.book-card{
+  border:1px solid #dce5f7;border-radius:20px;padding:22px 24px;margin-bottom:28px;
+  display:grid;grid-template-columns:46px 1fr;gap:18px;align-items:start;
+  background:linear-gradient(135deg,#ffffff 0%,#f0f5fe 60%,#eaf1fe 100%);
+}
+.book-icon{font-family:var(--serif);font-size:28px;color:var(--accent);line-height:1;padding-top:2px}
+.book-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.book-title{font-size:18px;line-height:1.4;font-weight:500;letter-spacing:-.015em;margin-bottom:5px}
+.book-meta{font-size:12.5px;color:var(--muted)}
+
+.pub-groups{display:flex;flex-direction:column}
+.pub-group{margin-bottom:24px}
+.pub-group-head{
+  position:sticky;top:86px;z-index:4;display:flex;align-items:center;gap:10px;
+  padding:10px 12px 9px;margin-bottom:2px;border-radius:13px;
+  background:rgba(245,247,251,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.pub-group-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.pub-year-num{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.pub-year-count{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:999px}
+.pub-items{display:flex;flex-direction:column;gap:2px;padding-left:2px}
+.pub{
+  display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:14px 14px 14px 10px;border-radius:14px;
+  transition:background .2s ease,box-shadow .2s ease;
+}
+.pub:hover{background:#fff;box-shadow:var(--sh-sm)}
+.pub-idx{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:#f1f5fc;color:var(--accent);font-family:var(--mono);font-size:10px;font-weight:500;
+}
+.pub-authors{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:3px}
+.pub-authors .me{color:var(--ink);font-weight:600;white-space:nowrap}
+.pub-authors .mark{color:var(--accent);font-size:9.5px}
+.pub-title{font-size:14.8px;font-weight:500;line-height:1.5;color:var(--ink);margin-bottom:4px;transition:color .2s}
+.pub-link{border-bottom:1px solid rgba(29,78,216,.20);transition:border-color .2s,color .2s}
+.pub-link:hover,.pub-link:focus-visible{color:var(--accent-strong);border-bottom-color:currentColor;outline:none}
+.pub:hover .pub-title{color:var(--accent-strong)}
+.pub-venue{font-size:12.5px;color:var(--muted);line-height:1.6}
+.pub-venue em{font-style:italic;color:var(--ink-soft)}
+.pub-badges{display:flex;gap:4px;margin-top:6px}
+.badge{
+  font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);background:#fff;
+}
+.badge.sci{color:var(--accent-strong);border-color:#cfdcf4;background:#eff5fe}
+.badge.ei{color:#7c6748;border-color:#ecdfc9;background:#faf5ea}
+.pub-empty{padding:40px 16px;color:var(--muted);font-size:13.5px;background:#fff;border:1px dashed var(--line-2);border-radius:16px;text-align:center}
+/* ---- BibTeX 引用 ---- */
+.pub-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+.pub-meta .pub-badges{margin-top:0}
+.cite-btn{
+  font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px;cursor:pointer;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;
+}
+.cite-btn:hover,.cite-btn:focus-visible{color:var(--accent-strong);border-color:#c6d5f0;background:#f4f8ff;outline:none}
+.cite-modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+.cite-modal.open{display:flex}
+.cite-back{position:absolute;inset:0;background:rgba(8,15,31,.52);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.cite-card{
+  position:relative;width:min(660px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 40px 90px -32px rgba(8,15,31,.55);
+}
+.cite-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.cite-k{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cite-x{border:0;background:transparent;color:var(--muted);font-size:15px;line-height:1;padding:6px;border-radius:8px;cursor:pointer}
+.cite-x:hover{background:var(--accent-soft);color:var(--accent-strong)}
+.cite-code{
+  margin:0;padding:17px 18px;max-height:min(52vh,420px);overflow:auto;background:#fbfcfe;
+  font-family:var(--mono);font-size:12.3px;line-height:1.68;color:var(--ink-soft);white-space:pre-wrap;word-break:break-word;
+}
+.cite-foot{display:flex;justify-content:flex-end;gap:9px;padding:13px 18px;border-top:1px solid var(--line)}
+.cite-copy{
+  font-family:var(--sans);font-size:12px;font-weight:600;color:#fff;background:var(--accent);border:1px solid var(--accent);
+  border-radius:999px;padding:8px 16px;cursor:pointer;transition:.18s ease;
+}
+.cite-copy:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.cite-close{
+  font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink-soft);background:#fff;border:1px solid var(--line-2);
+  border-radius:999px;padding:8px 16px;cursor:pointer;transition:.18s ease;
+}
+.cite-close:hover{background:#f4f7fc}
+.cite-toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);z-index:95;
+  font-family:var(--sans);font-size:12.5px;font-weight:500;color:#fff;background:var(--ink);border-radius:999px;
+  padding:9px 18px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+  box-shadow:0 18px 40px -22px rgba(8,15,31,.7);
+}
+.cite-toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+/* ============================================================
+   Grants
+   ============================================================ */
+.grant-cols{display:grid;grid-template-columns:1.28fr .72fr;gap:52px}
+.grant-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--line-2);margin-bottom:4px}
+.grant-h h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.grant-h span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.grant{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 10px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .2s}
+.grant:hover{background:rgba(255,255,255,.7)}
+.grant-main{display:flex;gap:13px}
+.grant-i{font-family:var(--mono);font-size:10px;color:var(--accent);padding-top:3px;flex:none}
+.grant-title{font-size:14px;line-height:1.55;color:var(--ink-soft);margin-bottom:3px}
+.grant-meta{font-size:11.5px;color:var(--muted)}
+.grant-amt{font-family:var(--mono);font-size:11.5px;color:var(--ink);white-space:nowrap;padding-top:2px}
+.grant-amt span{color:var(--muted)}
+
+/* ============================================================
+   Teaching
+   ============================================================ */
+.course-list{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:4px 24px;box-shadow:0 1px 2px rgba(13,23,41,.03)}
+.course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;padding:14px 0;border-bottom:1px solid var(--line);transition:background .2s}
+.course:last-child{border-bottom:0}
+.course-name{font-size:14.5px;color:var(--ink)}
+.course-terms{font-size:12px;color:var(--muted);line-height:1.7;text-align:right}
+.t-dot{color:var(--line-2);margin:0 5px}
+
+/* ============================================================
+   Service
+   ============================================================ */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:start}
+.svc-grid > div{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:24px 26px;box-shadow:0 1px 2px rgba(13,23,41,.03)}
+.svc-h{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.svc-item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline}
+.svc-item:last-child{border-bottom:0;padding-bottom:0}
+.svc-yr{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:none;width:34px}
+.svc-t{font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
+.svc-t small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.journals{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:24px 26px;box-shadow:0 1px 2px rgba(13,23,41,.03)}
+.j-pack{display:flex;flex-wrap:wrap;gap:6px;max-height:112px;overflow:hidden;transition:max-height .45s ease}
+.j-pack.open{max-height:900px}
+.j-items{display:contents}
+.j-toggle{
+  margin-top:12px;background:none;border:0;padding:0;font-family:var(--sans);font-size:11px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--accent);cursor:pointer;border-bottom:1px solid rgba(29,78,216,.28);padding-bottom:2px;
+}
+.j-toggle:hover{border-bottom-color:var(--accent)}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer{
+  margin-top:64px;padding:80px 0 28px;color:#e8edf7;border-radius:32px 32px 0 0;
+  background:
+    radial-gradient(760px 420px at 88% -6%,rgba(59,130,246,.26),transparent 62%),
+    radial-gradient(520px 320px at 4% 10%,rgba(29,78,216,.22),transparent 70%),
+    #080f1f;
+  position:relative;overflow:hidden;
+}
+.footer .wrap{position:relative}
+.f-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#9aa6bd;margin-bottom:20px}
+.f-title{font-weight:600;font-size:clamp(30px,4.4vw,52px);line-height:1.1;letter-spacing:-.045em;max-width:19ch;color:#f4f7ff}
+.f-mail{
+  display:inline-block;margin-top:24px;padding-bottom:6px;font-size:clamp(22px,3.2vw,36px);font-weight:600;
+  letter-spacing:-.03em;color:#f1f6ff;border-bottom:1px solid rgba(255,255,255,.2);transition:.24s ease;
+}
+.f-mail:hover{color:#fff;border-bottom-color:#8fb6f7}
+.f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px;padding-top:30px;border-top:1px solid rgba(255,255,255,.1)}
+.f-k{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#96a2b7;margin-bottom:8px}
+.f-v{font-size:13px;line-height:1.8;color:#c3cde0}
+.f-v a{color:#dfe6f4;border-bottom:1px solid rgba(255,255,255,.18);transition:.2s}
+.f-v a:hover{color:#fff;border-color:#8fb6f7}
+.f-muted{color:#8894aa}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:48px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#93a0b6;letter-spacing:.02em}
+.f-bottom a:hover{color:#eaf1ff}
+
+/* ============================================================
+   Motion
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .btn:hover,.research-card:hover{transform:none}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;align-items:start}
+  .hero-art{opacity:.32;right:-140px;top:70px;width:520px}
+  .facts{max-width:560px}
+  .about-grid{grid-template-columns:1fr;gap:12px}
+  .aside-block + .aside-block{margin-top:12px}
+  .pub-layout{grid-template-columns:1fr;gap:24px}
+  .pub-side{position:static;flex-direction:column;gap:14px;max-width:100%}
+  .pub-side .foot-note{display:none}
+  .grant-cols{grid-template-columns:1fr;gap:36px}
+  .svc-grid{grid-template-columns:1fr;gap:14px}
+  .pub-group-head{top:86px}
+}
+@media (max-width:860px){
+  :root{--pad:20px}
+  html{scroll-padding-top:128px}
+  .section{padding:56px 0}
+  .topbar{padding:10px 12px}
+  .topbar-in{flex-wrap:wrap;height:auto;gap:0;padding:8px 10px 6px;border-radius:22px}
+  .brand{flex:1 1 auto;order:1}
+  .brand-mark{width:27px;height:27px;border-radius:8px;font-size:10px}
+  .brand-name{font-size:14px}
+  .nav{order:3;flex:0 0 100%;margin:6px 0 0;gap:2px;padding-bottom:2px}
+  .nav a{font-size:11.5px;padding:6px 10px}
+  .lang-btn{order:2;margin-left:auto;font-size:11px;padding:6px 9px}
+  .top-cta{order:2;margin-left:6px;font-size:11px;padding:6px 11px}
+  .hero{padding:142px 0 44px}
+  h1.hero-name{font-size:clamp(46px,14.5vw,72px)}
+  .hero-role{margin-top:22px;font-size:16px}
+  .hero-lead{font-size:14.5px}
+  .hero-strip{grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+  .strip-cell{padding:14px 16px}
+  .strip-n{font-size:26px}
+  .pub-stats{grid-template-columns:1fr 1fr;gap:10px}
+  .ps-cell{padding:16px}
+  .ps-n{font-size:28px}
+  .research-grid{grid-template-columns:1fr;gap:12px}
+  .research-card{padding:26px 22px}
+  .course-list{padding:2px 18px}
+  .course{grid-template-columns:1fr;gap:4px}
+  .course-terms{text-align:left}
+  .svc-grid > div,.journals{padding:20px 18px}
+  .f-grid{grid-template-columns:1fr;gap:20px}
+  .footer{margin-top:40px;padding:56px 0 24px;border-radius:24px 24px 0 0}
+  .f-title{font-size:clamp(26px,7.2vw,34px)}
+  .pub-group-head{top:112px}
+  .book-card{grid-template-columns:38px 1fr;padding:18px;gap:14px}
+}
+@media (max-width:420px){
+  .facts-row{grid-template-columns:68px 1fr;gap:10px}
+  .pub{grid-template-columns:26px minmax(0,1fr);gap:10px}
+  .pub-idx{width:24px;height:24px;font-size:9px}
+}
+@media print{
+  .topbar,.hero-art,.hero-actions,.pub-side,.j-toggle{display:none!important}
+  html.js .reveal{opacity:1!important;transform:none!important}
+  body{background:#fff}
+  .section{padding:24px 0;page-break-inside:avoid}
+  .research-card,.facts,.course-list,.svc-grid > div,.journals,.pub-stats .ps-cell{box-shadow:none;background:#fff}
+  .pub,.grant,.pub-group{page-break-inside:avoid}
+  .pub-group-head{position:static}
+  .footer{background:#fff;color:#000;border-radius:0;margin-top:20px}
+  .f-title,.f-mail,.f-v,.f-v a{color:#000}
+  .cite-btn,.cite-modal,.cite-toast{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== 顶栏 ===================== -->
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand-mark" aria-hidden="true">JW</span>
+      <span class="brand-name">Jie Wen</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">Education</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#grants">Grants</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#service">Service</a>
+    </nav>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">中文</button>
+    <a class="top-cta" href="assets/cv.pdf" target="_blank" rel="noopener">CV ↓</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== 首页 Hero ===================== -->
+  <section class="hero">
+    <svg class="hero-art" viewBox="0 0 640 420" fill="none" aria-hidden="true">
+      <g stroke="#12327d" stroke-width="1">
+        <circle cx="340" cy="210" r="150" opacity=".22"/>
+        <ellipse cx="340" cy="210" rx="150" ry="54" opacity=".16"/>
+        <ellipse cx="340" cy="210" rx="54" ry="150" opacity=".16"/>
+        <path d="M190 210h300M340 60v300" opacity=".1" stroke-dasharray="2 6"/>
+        <path d="M340 210 L455 105" opacity=".3"/>
+        <circle cx="455" cy="105" r="3.5" fill="#12327d" opacity=".4" stroke="none"/>
+        <path d="M340 210 L395 300" opacity=".18" stroke-dasharray="3 5"/>
+        <circle cx="300" cy="160" r="2" fill="#12327d" opacity=".3" stroke="none"/>
+        <circle cx="400" cy="245" r="2" fill="#12327d" opacity=".25" stroke="none"/>
+      </g>
+      <g stroke="#12327d" opacity=".16">
+        <path d="M0 372c60 0 72-70 112-70s46 46 82 46 40-38 76-38" stroke-dasharray="3 5"/>
+      </g>
+    </svg>
+
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">North University of China</p>
+          <h1 class="hero-name">Jie Wen</h1>
+          <p class="hero-role"><strong>Associate Professor</strong>, School of Electrical and Control Engineering<br>Group of Control Theory and Artificial Intelligence</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#publications">Publications <span class="arw">↓</span></a>
+            <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV <span class="arw">PDF</span></a>
+            <a class="btn" href="mailto:wenjie@nuc.edu.cn">Email</a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <aside class="facts" aria-label="Profile at a glance">
+          <div class="facts-head">
+            <img class="facts-ava" src="assets/portrait.jpg" alt="Jie Wen" width="96" height="120" />
+            <div class="facts-id">
+              <p class="facts-label">Profile</p>
+              <p class="facts-name">Jie Wen</p>
+            </div>
+          </div>
+          <div class="facts-row"><span class="facts-k">Position</span><span class="facts-v">Associate Professor &amp; Master's Supervisor</span></div>
+          <div class="facts-row"><span class="facts-k">Affiliation</span><span class="facts-v">North University of China, School of Electrical and Control Engineering</span></div>
+          <div class="facts-row"><span class="facts-k">Address</span><span class="facts-v">No. 3, XueYuan Road, Taiyuan 030051, Shanxi, China</span></div>
+          <div class="facts-row"><span class="facts-k">Email</span><span class="facts-v"><a href="mailto:wenjie@nuc.edu.cn">wenjie@nuc.edu.cn</a></span></div>
+          <div class="facts-row"><span class="facts-k">ORCID</span><span class="facts-v">0000-0003-0242-4123</span></div>
+          <div class="facts-links">
+            <a class="chip-link" href="https://orcid.org/0000-0003-0242-4123" target="_blank" rel="noopener">ORCID</a>
+            <a class="chip-link" href="mailto:wenjie@nuc.edu.cn">Email</a>
+            <a class="chip-link" href="mailto:wenjie015@gmail.com">Gmail</a>
+            <a class="chip-link" href="https://github.com/wenjie015" target="_blank" rel="noopener">GitHub</a>
+            <a class="chip-link" href="https://wenjie015.github.io/" target="_blank" rel="noopener">Homepage</a>
+          </div>
+        </aside>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="strip-cell"><span class="strip-n">79</span><span class="strip-l">Peer-reviewed papers</span></div>
+        <div class="strip-cell"><span class="strip-n">23</span><span class="strip-l">SCI corresponding-author papers</span></div>
+        <div class="strip-cell"><span class="strip-n">7</span><span class="strip-l">Granted patents</span></div>
+        <div class="strip-cell"><span class="strip-n">11</span><span class="strip-l">Research projects</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== About ===================== -->
+  <section id="about" class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Education &amp; Appointments</h2>
+      </div>
+      <div class="about-grid">
+        <div class="aside-block reveal">
+          <p class="aside-h">Education</p>
+          <ul class="aside-list">
+            <li>Ph.D., Control Science and Engineering<br><span class="yr">University of Science and Technology of China · 2010–2015</span></li>
+            <li>B.S., Automation<br><span class="yr">University of Science and Technology of China · 2006–2010</span></li>
+          </ul>
+        </div>
+        <div class="aside-block reveal">
+          <p class="aside-h">Appointments</p>
+          <ul class="aside-list">
+            <li>Associate Professor<br><span class="yr">North University of China · Dec 2024 – present</span></li>
+            <li>Lecturer<br><span class="yr">School of Electrical and Control Engineering · Jul 2017 – Dec 2024</span></li>
+            <li>Lecturer<br><span class="yr">School of Computer Science and Control Engineering · Jun 2015 – Jun 2017</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Research ===================== -->
+  <section id="research" class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Research</h2>
+      </div>
+
+      <div class="research-grid reveal">
+        <article class="research-card">
+          <p class="rc-num">Research area 01</p>
+          <h3 class="rc-title">Quantum Systems Control</h3>
+          <div class="tags">
+            <span class="tag">Lyapunov control</span>
+            <span class="tag">Stochastic master equation</span>
+            <span class="tag">Switching feedback</span>
+            <span class="tag">Noise-assisted feedback</span>
+            <span class="tag">Quantum gates</span>
+            <span class="tag">Time-delay systems</span>
+          </div>
+          <ul class="rc-list">
+            <li>Global stabilization of eigenstates and mixed states for spin systems</li>
+            <li>Rapid stabilization of time-delay stochastic quantum systems via continuous measurement feedback</li>
+            <li>Gate preparation for open quantum systems by Lyapunov methods</li>
+          </ul>
+        </article>
+
+        <article class="research-card">
+          <p class="rc-num">Research area 02</p>
+          <h3 class="rc-title">Prognostics &amp; Health Management</h3>
+          <div class="tags">
+            <span class="tag">State of health</span>
+            <span class="tag">Remaining useful life</span>
+            <span class="tag">Interval prediction</span>
+            <span class="tag">Transfer learning</span>
+            <span class="tag">Deep learning</span>
+            <span class="tag">Soot-blowing optimization</span>
+          </div>
+          <ul class="rc-list">
+            <li>Incremental-capacity and multi-feature fusion models for SOH estimation</li>
+            <li>Time-frequency domain adaptation across battery operating conditions</li>
+            <li>HJB-equation and state-of-health driven soot-blowing strategies for boilers</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="toolkit reveal">
+        <b>Methods</b>
+        <span>Lyapunov &amp; HJB design</span>
+        <span>Feedback linearization</span>
+        <span>Switched systems</span>
+        <span>Transformer / GRU / CNN models</span>
+        <span>Gaussian process regression</span>
+        <span>Sparrow search &amp; metaheuristics</span>
+        <span>Fuzzy information granulation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Publications ===================== -->
+  <section id="publications" class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Publications</h2>
+      </div>
+
+      <div class="pub-stats reveal">
+        <div class="ps-cell"><div class="ps-n">79</div><div class="ps-l">Papers in total</div></div>
+        <div class="ps-cell"><div class="ps-n">33</div><div class="ps-l">First / corresponding author</div></div>
+        <div class="ps-cell"><div class="ps-n">23</div><div class="ps-l">SCI corresponding author</div></div>
+        <div class="ps-cell"><div class="ps-n">7</div><div class="ps-l">Granted patents</div></div>
+      </div>
+
+      <div class="pub-layout">
+        <aside class="pub-side">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+            <label for="pubSearch" class="kicker" style="position:absolute;width:1px;height:1px;overflow:hidden">Search publications</label>
+            <input id="pubSearch" type="search" placeholder="Search papers…" autocomplete="off" />
+          </div>
+          <div class="filter-group">
+            <span class="kicker">Type</span>
+            <div class="seg" id="typeSeg" role="group" aria-label="Filter by type">
+              <button type="button" data-type="all" class="on">All</button>
+              <button type="button" data-type="j">Journals</button>
+              <button type="button" data-type="c">Conferences</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="kicker">Year</span>
+            <div class="years" id="yearFilter"></div>
+          </div>
+          <p class="pub-count" id="pubCount">Showing <b>79</b> of 79</p>
+          <p class="foot-note">* corresponding author<br># equal contribution<br>SCI / EI as indexed in the source CV</p>
+        </aside>
+
+        <div class="pub-main reveal">
+          <article class="book-card">
+            <div class="book-icon" aria-hidden="true">§</div>
+            <div>
+              <p class="book-tag">Monograph · 2024</p>
+              <p class="book-title" id="bookTitle" data-en="Stabilization of Stochastic Quantum Systems (in Chinese)" data-zh="随机量子系统的镇定控制">Stabilization of Stochastic Quantum Systems (in Chinese)</p>
+              <p class="book-meta">Jie Wen · Harbin Institute of Technology Press, Aug 2024</p>
+            </div>
+          </article>
+
+          <div class="pub-groups" id="pubList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Grants ===================== -->
+  <section id="grants" class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">Grants</h2>
+      </div>
+
+      <div class="grant-cols">
+        <div class="reveal">
+          <div class="grant-h"><h3>Principal Investigator</h3><span>6 projects · ¥450,000</span></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">01</span><div><p class="grant-title">Natural Science Foundation of Shanxi Province, Project 202403021211088</p><p class="grant-meta">2024.07 – 2027.07</p></div></div><div class="grant-amt"><span>¥</span>70,000</div></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">02</span><div><p class="grant-title">North University of China, Discipline Building Project</p><p class="grant-meta">2023.01 – 2025.12</p></div></div><div class="grant-amt"><span>¥</span>100,000</div></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">03</span><div><p class="grant-title">Scientific and Technological Innovation Programs of Higher Education Institutions in Shanxi, Project 2019L0583</p><p class="grant-meta">2019.07 – 2021.06</p></div></div><div class="grant-amt"><span>¥</span>20,000</div></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">04</span><div><p class="grant-title">Natural Science Foundation of Shanxi Province, Project 201801D221208</p><p class="grant-meta">2018.12 – 2020.12</p></div></div><div class="grant-amt"><span>¥</span>30,000</div></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">05</span><div><p class="grant-title">Science Foundation of North University of China, Project 2017O25</p><p class="grant-meta">2017.01 – 2019.12</p></div></div><div class="grant-amt"><span>¥</span>30,000</div></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">06</span><div><p class="grant-title">North University of China, Start-up Grant, Project 20150057</p><p class="grant-meta">2015.09 – 2018.06</p></div></div><div class="grant-amt"><span>¥</span>200,000</div></div>
+        </div>
+
+        <div class="reveal">
+          <div class="grant-h"><h3>Participant</h3><span>5 projects</span></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">01</span><div><p class="grant-title">National Natural Science Foundation of China, Project 61803350 · PI: Prof. Wenyao LIU</p><p class="grant-meta">2019.01 – 2021.12</p></div></div><div class="grant-amt"><span>¥</span>270,000</div></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">02</span><div><p class="grant-title">Natural Science Foundation of Shanxi Province, Project 201801D121159 · PI: Assoc. Prof. Yuanhao SHI</p><p class="grant-meta">2018.12 – 2020.12</p></div></div><div class="grant-amt"><span>¥</span>50,000</div></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">03</span><div><p class="grant-title">National Natural Science Foundation of China, Project 61573330 · PI: Prof. Shuang CONG</p><p class="grant-meta">2016.01 – 2018.12</p></div></div><div class="grant-amt"><span>¥</span>660,000</div></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">04</span><div><p class="grant-title">Science Foundation of North University of China, Project 2016032 · PI: Assoc. Prof. Yuanhao SHI</p><p class="grant-meta">2016.01 – 2018.12</p></div></div><div class="grant-amt"><span>¥</span>30,000</div></div>
+          <div class="grant"><div class="grant-main"><span class="grant-i">05</span><div><p class="grant-title">National Natural Science Foundation of China, Project 51275500 · PI: Prof. Weiwei SHANG</p><p class="grant-meta">2014.01 – 2016.12</p></div></div><div class="grant-amt"><span>¥</span>840,000</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Teaching ===================== -->
+  <section id="teaching" class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title">Teaching</h2>
+      </div>
+
+      <div class="course-list reveal">
+        <div class="course"><div class="course-name">Deep Machine Learning</div><div class="course-terms">Spring 2026</div></div>
+        <div class="course"><div class="course-name">MATLAB Language and Its Application</div><div class="course-terms">Spring 2026</div></div>
+        <div class="course"><div class="course-name">Machine Learning and Its Application</div><div class="course-terms">Spring 2025</div></div>
+        <div class="course"><div class="course-name">Modern Control Theory</div><div class="course-terms">Spring 2022 <span class="t-dot">·</span> 2023 <span class="t-dot">·</span> 2024 <span class="t-dot">·</span> 2025 <span class="t-dot">·</span> 2026</div></div>
+        <div class="course"><div class="course-name">Foundation of System Modeling and Identification</div><div class="course-terms">Spring 2021 <span class="t-dot">·</span> 2022 <span class="t-dot">·</span> 2023 <span class="t-dot">·</span> 2024</div></div>
+        <div class="course"><div class="course-name">MATLAB Programming</div><div class="course-terms">Spring 2020 <span class="t-dot">·</span> 2021 <span class="t-dot">·</span> 2022 <span class="t-dot">·</span> 2023 <span class="t-dot">·</span> 2024</div></div>
+        <div class="course"><div class="course-name">System Modeling and Identification</div><div class="course-terms">Fall 2019 <span class="t-dot">·</span> Fall 2020</div></div>
+        <div class="course"><div class="course-name">Numerical Simulation of Control Systems</div><div class="course-terms">Fall 2016 <span class="t-dot">·</span> 2018 <span class="t-dot">·</span> 2019</div></div>
+        <div class="course"><div class="course-name">System Identification</div><div class="course-terms">Fall 2016 <span class="t-dot">·</span> 2017 <span class="t-dot">·</span> 2018</div></div>
+        <div class="course"><div class="course-name">Operational Research</div><div class="course-terms">Spring 2017 <span class="t-dot">·</span> Fall 2017 (TIT) <span class="t-dot">·</span> Spring 2018 <span class="t-dot">·</span> Fall 2018 (TIT) <span class="t-dot">·</span> Spring 2019</div></div>
+        <div class="course"><div class="course-name">Electric Motor and Driving (SIIT)</div><div class="course-terms">Fall 2015 <span class="t-dot">·</span> 2016 <span class="t-dot">·</span> 2017</div></div>
+        <div class="course"><div class="course-name">System Engineering</div><div class="course-terms">Fall 2016</div></div>
+        <div class="course"><div class="course-name">Advanced Control Theory</div><div class="course-terms">Fall 2016</div></div>
+        <div class="course"><div class="course-name">Optimal Control</div><div class="course-terms">Fall 2016</div></div>
+        <div class="course"><div class="course-name">Computational Methods (SIIT)</div><div class="course-terms">Fall 2015</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Service ===================== -->
+  <section id="service" class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">06</span>
+        <h2 class="sec-title">Academic Service</h2>
+      </div>
+
+      <div class="svc-grid">
+        <div class="reveal">
+          <p class="svc-h">Editorial &amp; review roles</p>
+          <div class="svc-item"><span class="svc-yr">2025</span><p class="svc-t">National Undergraduate Thesis (Design) Random Inspection<small>Review expert, Ministry of Education</small></p></div>
+          <div class="svc-item"><span class="svc-yr">2025</span><p class="svc-t">Outstanding Reviewer, Journal of Measurement Science and Instrumentation</p></div>
+          <div class="svc-item"><span class="svc-yr">—</span><p class="svc-t">Lead Guest Editor, Special Issue “Advanced Control Methodologies for Quantum Systems”<small>Information</small></p></div>
+          <div class="svc-item"><span class="svc-yr">—</span><p class="svc-t">Reviewer, Mathematical Reviews<small>American Mathematical Society · No. 179743</small></p></div>
+          <div class="svc-item"><span class="svc-yr">—</span><p class="svc-t">Reviewer for Automatica, IEEE SMC, IEEE Transactions on Cybernetics, RESS, Applied Energy, Energy</p></div>
+        </div>
+
+        <div class="reveal">
+          <p class="svc-h">Conference service</p>
+          <div class="svc-item"><span class="svc-yr">2026</span><p class="svc-t">TPC Member, IEEE GLOBECOM — SAC: Reconfigurable Intelligent Surfaces &amp; Smart Environments</p></div>
+          <div class="svc-item"><span class="svc-yr">2025</span><p class="svc-t">TPC Member, IEEE ICC — 2nd Workshop on Intelligent Movable and Reconfigurable Antennas<small>Also TPC Member, IEEE GLOBECOM and IEEE ICC (SAC: Quantum Communications)</small></p></div>
+          <div class="svc-item"><span class="svc-yr">2024</span><p class="svc-t">TPC Member, IEEE ICC — Sixth Workshop on Next Generation Antenna Technologies<small>Also TPC Member, IEEE WCNC (WS-14) and IEEE ICC (SAC: Quantum)</small></p></div>
+          <div class="svc-item"><span class="svc-yr">2023</span><p class="svc-t">TPC Member, IEEE GLOBECOM — Workshop on RIS-Empowered 3GLS for 6G<small>Also TPC Member, IEEE GLOBECOM and IEEE ICC (SAC: Quantum)</small></p></div>
+          <div class="svc-item"><span class="svc-yr">2022</span><p class="svc-t">TPC Member, IEEE GLOBECOM and IEEE ICC — SAC: Quantum Communications and Computing</p></div>
+          <div class="svc-item"><span class="svc-yr">2021</span><p class="svc-t">Session Chair, 32nd Chinese Process Control Conference (CPCC)<small>TPC Member, IEEE GLOBECOM and IEEE ICC (SAC: Quantum)</small></p></div>
+          <div class="svc-item"><span class="svc-yr">2018</span><p class="svc-t">Session Co-Chair, 37th Chinese Control Conference (CCC)</p></div>
+          <div class="svc-item"><span class="svc-yr">18–20</span><p class="svc-t">TPC Member, IEEE GLOBECOM Workshop on Quantum Communications and Information Technology</p></div>
+        </div>
+      </div>
+
+      <div class="journals reveal">
+        <p class="svc-h">Journals reviewed <span id="jCount" style="color:var(--muted);letter-spacing:.06em;text-transform:none;font-size:11px"></span></p>
+        <div class="j-pack" id="jPack">
+          <div class="j-items" id="jItems"></div>
+        </div>
+        <button class="j-toggle" id="jToggle" type="button" aria-expanded="false">Show all journals ↓</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== Footer / Contact ===================== -->
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <p class="f-label">Contact</p>
+    <a class="f-mail" href="mailto:wenjie@nuc.edu.cn">wenjie@nuc.edu.cn</a>
+
+    <div class="f-grid">
+      <div>
+        <p class="f-k">Address</p>
+        <p class="f-v">Group of Control Theory and Artificial Intelligence<br>Department of Automation<br>School of Electrical and Control Engineering<br>North University of China<br>No. 3, XueYuan Road, Taiyuan 030051, Shanxi, P. R. China</p>
+      </div>
+      <div>
+        <p class="f-k">Contact</p>
+        <p class="f-v"><span class="f-lbl">Phone</span>: (+86) 185-3475-7170<br><span class="f-lbl">Email</span>: <a href="mailto:wenjie@nuc.edu.cn">wenjie@nuc.edu.cn</a><br><span class="f-lbl">Gmail</span>: <a href="mailto:wenjie015@gmail.com">wenjie015@gmail.com</a><br><span class="f-lbl">ORCID</span>: <a href="https://orcid.org/0000-0003-0242-4123" target="_blank" rel="noopener">0000-0003-0242-4123</a></p>
+      </div>
+      <div>
+        <p class="f-k">Elsewhere</p>
+        <p class="f-v"><a href="https://github.com/wenjie015" target="_blank" rel="noopener">GitHub</a> · <a href="https://wenjie015.github.io/" target="_blank" rel="noopener">Homepage</a><br><a href="assets/cv.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a></p>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <span>© <span id="year">2026</span> Jie Wen · North University of China</span>
+      <span class="f-updated">Last updated: 2026-12</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="cite-modal" id="citeModal" aria-hidden="true">
+  <div class="cite-back" data-cite-close></div>
+  <div class="cite-card" role="dialog" aria-modal="true" aria-labelledby="citeKicker">
+    <div class="cite-head">
+      <span class="cite-k" id="citeKicker">BibTeX</span>
+      <button class="cite-x" type="button" data-cite-close aria-label="Close">✕</button>
+    </div>
+    <pre class="cite-code" id="citeCode" tabindex="0"></pre>
+    <div class="cite-foot">
+      <button class="cite-copy" id="citeCopy" type="button">Copy</button>
+      <button class="cite-close" type="button" data-cite-close>Close</button>
+    </div>
+  </div>
+</div>
+<div class="cite-toast" id="citeToast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   Publications data
+   [year, type (j = journal, c = conference), authors, title, venue, details, index]
+   ============================================================ */
+const PUBS = [
+  [2026,"j","Ding Cheng, Jianfang Jia*, Jie Wen, Yuanhao Shi, Jianchao Zeng and Yifeng Ren","High-performance path planning in complex environments: a hierarchical adaptive neighborhood search A* algorithm for mobile robots","Robotica","44(6): 1862–1886","SCI","https://doi.org/10.1017/S0263574726103786"],
+  [2026,"j","Xinya Qiu, Jianfang Jia*, Xiaoqiong Pang, Jie Wen, Yuanhao Shi and Jianchao Zeng","A physics-guided time-decay self-attention transformer-based few-shot transfer learning for PEMFC remaining useful life prediction under data incompleteness","Ionics","32: 7117–7132","SCI","https://doi.org/10.1007/s11581-026-07193-9"],
+  [2026,"j","Han Li, Yifeng Ren*, Zhiliang Zhao and Jie Wen","Resilient distributed optimization for nonlinear multi-agent systems with denial-of-service attacks and quantization","Journal of the Franklin Institute","363(9): 108567","SCI","https://doi.org/10.1016/j.jfranklin.2026.108567"],
+  [2026,"j","Jie Wen*","Exponential Stabilization of Stochastic Quantum Systems Based on Time-delay State Feedback","Romanian Journal of Physics","71(5–6): 107","SCI","https://doi.org/10.59277/RomJPhys.2026.71.107"],
+  [2026,"j","Xiaoqiong Pang*, Xiaotong Zhang, Ziyao Guo, Jianfang Jia, Jie Wen, Yuanhao Shi and Jianchao Zeng","TFDDA: a time-frequency deep domain adaptation method for cross-domain state of health estimation of lithium-ion batteries","Engineering Research Express","8(4): 045210","SCI","https://doi.org/10.1088/2631-8695/ae43b2"],
+  [2026,"j","Jie Wen*","Exponentially stabilizing two-level stochastic quantum systems via improved noise-assisted feedback","European Physical Journal Plus","141: 113","SCI","https://doi.org/10.1140/epjp/s13360-025-07258-0"],
+
+  [2025,"j","Jie Wen*, Chenyu Jia and Guangshu Xia","State of health prediction of lithium-ion batteries for driving conditions based on full parameter domain sparrow search algorithm and dual-module bidirectional gated recurrent unit","Energy","335: 138292","SCI","https://doi.org/10.1016/j.energy.2025.138292"],
+  [2025,"j","Chenyu Jia, Guangshu Xia, Yuanhao Shi, Jianfang Jia, Jie Wen* and Jianchao Zeng","Incremental Capacity-Based Multi-Feature Fusion Model for Predicting State-of-Health of Lithium-Ion Batteries","IEEE Transactions on Instrumentation and Measurement","74: 3558215","SCI","https://doi.org/10.1109/TIM.2025.3608342"],
+  [2025,"j","Nan Wang, Yuanhao Shi*, Fangshu Cui, Jie Wen, Jianfang Jia and Bohui Wang*","Improving the Heat Transfer Efficiency of Economizers: A Comprehensive Strategy Based on Machine Learning and Quantile Ideas","Energies","18(16): 4227","SCI","https://doi.org/10.3390/en18164227"],
+  [2025,"j","Chunsheng Cui, Guangshu Xia, Chenyu Jia and Jie Wen*","Remaining Useful Life Interval Prediction for Lithium-Ion Batteries via Periodic Time Series and Trend Filtering Segmentation-Based Fuzzy Information Granulation","World Electric Vehicle Journal","16(7): 356","EI","https://doi.org/10.3390/wevj16070356"],
+  [2025,"j","Xiaoqiong Pang*, Ziyao Guo, Jianfang Jia, Jie Wen, Xiaojie Li, Jianchao Zeng and Jiashuo Zhang","A distribution-free interval estimation method for lithium-ion battery state of health","Ionics","online first","SCI","https://doi.org/10.1007/s11581-025-06470-3"],
+  [2025,"j","Xiaoqiong Pang*, Xiao Li, Jonghoon Kim, Miyoung Lee, Zhen Zhao, Jie Wen and Jianchao Zeng","Interval prediction strategy for the remaining useful life of lithium-ion battery pack considering cell inconsistency","Journal of Power Electronics","online first","SCI","https://doi.org/10.1007/s43236-025-01072-8"],
+  [2025,"j","Chunsheng Cui, Guangshu Xia, Chenyu Jia and Jie Wen*","A Novel Construction Method and Prediction Framework of Periodic Time Series: Application to State of Health Prediction of Lithium-ion Batteries","Energies","18(6): 1438","SCI","https://doi.org/10.3390/en18061438"],
+  [2025,"j","Guangshu Xia, Chenyu Jia, Yuanhao Shi, Jianfang Jia, Xiaoqiong Pang, Jie Wen* and Jianchao Zeng","Remaining Useful Life Prediction of Lithium-Ion Batteries Based on Trend Filtering Segmentation and Fuzzy Information Granulation","Energy","318: 134810","SCI","https://doi.org/10.1016/j.energy.2025.134810"],
+  [2025,"j","Shuang Cong*, Zhixiang Dong, Jie Wen and Kezhi Li","Online Estimated-based State Feedback Control of n-Qubit Stochastic Open Quantum Systems","Automatica","171: 111883","SCI","https://doi.org/10.1016/j.automatica.2024.111883"],
+
+  [2024,"c","Guiying Cheng, Jianfang Jia*, Xiaoqiong Pang, Jie Wen, Yuanhao Shi and Jianchao Zeng","DFE-SLAM: Dynamic SLAM based on improved feature extraction","2024 China Automation Congress (CAC)","Qingdao, 11.1–11.3","EI","https://doi.org/10.1109/CAC63892.2024.10864774"],
+  [2024,"j","SiYuan Cui, Jianfang Jia*, Xiaoqiong Pang, Jie Wen, Yuanhao Shi and Jianchao Zeng","A Data-Driven Method With Sample Entropy and CEEMDAN for Short-Term Performance Degradation Prediction of Dynamic Hydrogen Fuel Cells","International Journal of Hydrogen Energy","83: 916–932","SCI","https://doi.org/10.1016/j.ijhydene.2024.08.123"],
+  [2024,"j","Jie Wen* and Fangling Wang","Stable Levitation of Single-point Levitation Systems for Maglev Trains by Improved Cascade Control","Romanian Journal of Information Science and Technology","27(3–4): 348–361","SCI","https://doi.org/10.59277/ROMJIST.2024.3-4.08"],
+  [2024,"j","Jie Wen* and Fangmin Wang","Exponential Stabilization of Stochastic Quantum Systems Based on Time-delay Noise-assisted Feedback","Chaos, Solitons & Fractals","186: 115228","SCI","https://doi.org/10.1016/j.chaos.2024.115228"],
+  [2024,"j","Wenwen Zhang, Jianfang Jia*, Xiaoqiong Pang, Jie Wen, Yuanhao Shi and Jianchao Zeng","An Improved Transformer Model for Remaining Useful Life Prediction of Lithium-Ion Batteries Under Random Charging and Discharging","Electronics","13(8): 1423","SCI","https://doi.org/10.3390/electronics13081423"],
+
+  [2023,"c","Tianxiang Han, Yuanhao Shi*, Fangshu Cui, Jie Wen, Yongtao Hu and Gangzhu Qiao","Ash Accumulation Prediction in Coal-Fired Power Plant Boilers Based on GWO-VMD-BiLSTM","2023 China Automation Congress (CAC)","Chongqing, 11.17–11.19","EI","https://doi.org/10.1109/CAC59555.2023.10451541"],
+  [2023,"c","Jianfang Jia*, Han Zhang, Wenwen Zhang, Jie Wen, Yuanhao Shi and Jianchao Zeng","Interval Prediction of Lithium-Ion Battery Health State Based on Charging Feature Fusion and LSTMQR","2023 China Automation Congress (CAC)","Chongqing, 11.17–11.19","EI","https://doi.org/10.1109/CAC59555.2023.10450212"],
+  [2023,"c","Xiaoqiong Pang*, Yuanchang Dong, Jianchao Zeng, Jianfang Jia, Jie Wen and Yuanhao Shi","Remaining Useful Life Prediction of Lithium-Ion Batteries Based on Singular Value Decomposition and Gaussian Process Regression","2023 China Automation Congress (CAC)","Chongqing, 11.17–11.19","EI","https://doi.org/10.1109/CAC59555.2023.10451113"],
+  [2023,"j","Chenyu Jia#, Yukai Tian#, Yuanhao Shi, Jianfang Jia, Jie Wen* and Jianchao Zeng","State of Health Prediction of Lithium-Ion Batteries Based on Bidirectional Gated Recurrent Unit and Transformer","Energy","285: 129401","SCI","https://doi.org/10.1016/j.energy.2023.129401"],
+  [2023,"j","Jie Wen*, Yuanhao Shi, Xiaoqiong Pang, Jianfang Jia and Jianchao Zeng*","Global Exponential Stabilization of Eigenstates for Quantum Spin-1/2 Systems via Improved Feedback Control","Journal of the Franklin Institute","360(17): 13798–13821","SCI","https://doi.org/10.1016/j.jfranklin.2022.08.009"],
+  [2023,"j","Jiangwei You, Jianfang Jia*, Xiaoqiong Pang, Jie Wen, Yuanhao Shi and Jianchao Zeng","A Novel Multi-Robot Task Assignment Scheme Based on a Multi-Angle K-Means Clustering Algorithm and a Two-Stage Load-Balancing Strategy","Electronics","12: 3842","SCI","https://doi.org/10.3390/electronics12183842"],
+  [2023,"j","Yuanhao Shi*, Tianxiang Han, Fangshu Cui, Jie Wen, Jianfang Jia and Xiaoqiong Pang","A hybrid prediction approach for enhancing heat transfer efficiency of coal-fired power plant boiler","Energy Reports","9(8): 658–668","SCI","https://doi.org/10.1016/j.egyr.2023.04.337"],
+  [2023,"j","Xiaoqiong Pang*,#, Zhen Zhao#, Jie Wen, Jianfang Jia, Yuanhao Shi, Jianchao Zeng and Lixin Zhang","Considering the self-adaptive segmentation of time series in interval prediction of remaining useful life for lithium-ion battery","Journal of Energy Storage","70: 107862","SCI","https://doi.org/10.1016/j.est.2023.107862"],
+  [2023,"j","Yuanchang Dong, Xiaoqiong Pang*, Jianfang Jia, Yuanhao Shi, Jie Wen, Xiao Li and Xin Zhang","Remaining useful life prediction of lithium-ion batteries based on SVD-SAE-GPR","Energy Storage Science and Technology","12(4): 1257–1267","","https://doi.org/10.19799/j.cnki.2095-4239.2022.0767"],
+  [2023,"j","Jie Wen*,#, Fangmin Wang#, Yuanhao Shi, Jianfang Jia and Jianchao Zeng*","Rapid Stabilization of Stochastic Quantum Systems in A Unified Framework","Chinese Physics B","32: 070203","SCI","https://doi.org/10.1088/1674-1056/acb9f3"],
+  [2023,"j","Yanru Yang, Jie Wen*, Jianyu Liang, Yuanhao Shi, Yukai Tian and Jiang Wang","Remaining Useful Life Prediction for Lithium-Ion Batteries Based on the Partial Voltage and Temperature","Sustainability","15(2): 1602","SSCI, SCI","https://doi.org/10.3390/su15021602"],
+
+  [2022,"c","Jie Wen*, Jikuo Wu and Yukai Tian","Levitation Control of Maglev Systems Based on Cascade Control","2022 China Automation Congress (CAC)","Xiamen, 11.25–11.27","EI","https://doi.org/10.1109/CAC57257.2022.10055323"],
+  [2022,"c","Yuanhao Shi, Tianxiang Han, Fangshu Cui, Jie Wen and Gangzhu Qiao","A GM-TCN based Hybrid Prediction Method for Ash Fouling Prediction in Coal-fired Power Plant Boiler","2022 China Automation Congress (CAC)","Xiamen, 11.25–11.27","EI","https://doi.org/10.1109/CAC57257.2022.10055709"],
+  [2022,"c","Yuanhao Shi, Jiang Wang, Jie Wen and Jianfeng Cui","A Hybrid Trajectory Prediction Method for High Speed Targets based on WD-LSTM","2022 China Automation Congress (CAC)","Xiamen, 11.25–11.27","EI","https://doi.org/10.1109/CAC57257.2022.10055593"],
+  [2022,"c","Yuanhao Shi*, Mengwei Li, Jiang Wang, Jie Wen, Fangshu Cui and Gangzhu Qiao","Prediction of Ash Deposition on Heating Surfaces of Coal-fired Power Plant Boiler based on Dynamic Neural Network","2022 34th Chinese Control and Decision Conference (CCDC)","Hefei, 8.15–8.17","EI","https://doi.org/10.1109/CCDC55256.2022.10034385"],
+  [2022,"j","Yukai Tian, Jie Wen*, Yanru Yang, Yuanhao Shi and Jianchao Zeng*","State-of-Health Prediction of Lithium-Ion Batteries Based on CNN-BiLSTM-AM","Batteries","8(10): 155","SCI","https://doi.org/10.3390/batteries8100155"],
+  [2022,"j","Yuanhao Shi*, Mengwei Li, Jie Wen, Yanru Yang and Jianchao Zeng","Deep Learning-Based Approach for Heat Transfer Efficiency Prediction with Deep Feature Extraction","ACS Omega","7(35): 31013–31035","SCI","https://doi.org/10.1021/acsomega.2c03052"],
+  [2022,"j","Xiaoqiong Pang*,#, Zhen Zhao#, Jie Wen, Yuanhao Shi, Jianfang Jia, Jianchao Zeng and Yuanchang Dong","An Interval Prediction Approach Based on Fuzzy Information Granulation and Linguistic Description for Remaining Useful Life of Lithium-Ion Batteries","Journal of Power Sources","542: 231750","SCI","https://doi.org/10.1016/j.jpowsour.2022.231750"],
+  [2022,"j","Jie Wen*, Yuanhao Shi, Jianfang Jia and Jianchao Zeng","Exponential Stabilization of Spin-1/2 Systems Based on Switching State Feedback","Romanian Journal of Physics","67(9–10): 119","SCI"],
+  [2022,"j","Jie Wen*,#, Fangmin Wang#, Yuanhao Shi, Jianfang Jia and Jianchao Zeng*","Feedback exponential stabilization of stochastic quantum systems based on state space division","Results in Physics","37: 105525","SCI","https://doi.org/10.1016/j.rinp.2022.105525"],
+  [2022,"j","Jianfang Jia*, Shufang Yuan, Yuanhao Shi, Jie Wen, Xiaoqiong Pang and Jianchao Zeng","Improved Sparrow Search Algorithm Optimization Deep Extreme Learning Machine for Lithium-Ion Battery State-of-Health Prediction","iScience","25(4): 103988","SCI","https://doi.org/10.1016/j.isci.2022.103988"],
+  [2022,"j","Jie Wen*, Yuanhao Shi, Xiaoqiong Pang and Jianfang Jia","Optimal Soot Blowing and Repair Plan for Boiler Based on HJB Equation","Optimization","71(16): 4603–4622","SCI","https://doi.org/10.1080/02331934.2021.1954922"],
+
+  [2021,"j","Xiaoqiong Pang*, Xiaoyan Liu, Jianfang Jia*, Jie Wen, Yuanhao Shi*, Jianchao Zeng and Zhen Zhao","A lithium-ion battery remaining useful life prediction method based on the incremental capacity analysis and Gaussian process regression","Microelectronics Reliability","127: 114405","SCI","https://doi.org/10.1016/j.microrel.2021.114405"],
+  [2021,"c","Yanru Yang, Jie Wen*, Yuanhao Shi, Jianfang Jia, Mengwei Li and Jianchao Zeng","Remaining Useful Life Prediction of Lithium-Ion Batteries based on the Discharge Voltage","2021 China Automation Congress (CAC)","Beijing, 10.22–10.24","EI","https://doi.org/10.1109/CAC53003.2021.9727840"],
+  [2021,"j","Jie Wen*, Yuanhao Shi, Jianfang Jia and Jianchao Zeng*","Exponential Stabilization of Stochastic Quantum Systems via Combined Feedback","Results in Physics","30: 104862","SCI","https://doi.org/10.1016/j.rinp.2021.104862"],
+  [2021,"c","Yuanhao Shi*, Zehui Zhang, Mengwei Li, Jie Wen and Fangshu Cui","Soot Blowing Optimization for Coal-fired Boilers with Ash Accelerated Deposition Model based on Gamma Process","The 40th Chinese Control Conference (CCC)","Shanghai, 7.26–7.28","EI","https://doi.org/10.23919/CCC52363.2021.9549924"],
+  [2021,"j","Jianfang Jia*, Keke Wang, Yuanhao Shi, Jie Wen, Xiaoqiong Pang and Jianchao Zeng","A Multi-scale State of Health Prediction Framework of Lithium-Ion Batteries Considering the Temperature Variation During Battery Discharge","Journal of Energy Storage","42: 103076","SCI","https://doi.org/10.1016/j.est.2021.103076"],
+  [2021,"j","Yuanhao Shi*, Mengwei Li, Fangshu Cui, Jie Wen and Jianchao Zeng*","A Neural-Network-Based Method for Ash Fouling Prediction of Heat Transfer Surface in Coal-Fired Power Plant Boiler","IEEE Access","9(1): 109584–109604","SCI","https://doi.org/10.1109/ACCESS.2021.3100145"],
+  [2021,"j","Yuanhao Shi*, Mengwei Li, Jie Wen, Yanru Yang, Fangshu Cui and Jianchao Zeng*","Heat Transfer Efficiency Prediction of Coal-Fired Power Plant Boiler Based on CEEMDAN-NAR Considering Ash Fouling","Energies","14(13): 4000","SCI","https://doi.org/10.3390/en14134000"],
+  [2021,"j","Yanru Yang, Jie Wen*, Yuanhao Shi and Jianchao Zeng*","State of Health Prediction of Lithium-ion Batteries based on the Discharge Voltage and Temperature","Electronics","10(12): 1497","SCI","https://doi.org/10.3390/electronics10121497"],
+  [2021,"j","Jie Wen*, Yuanhao Shi, Jianfang Jia and Jianchao Zeng*","Exponential Stabilization of Two-level Quantum Systems Based on Continuous Noise-assisted Feedback","Results in Physics","22: 103929","SCI","https://doi.org/10.1016/j.rinp.2021.103929"],
+  [2021,"j","Jianfang Jia*, Keke Wang, Xiaoqiong Pang, Yuanhao Shi, Jie Wen and Jianchao Zeng","Multi-Scale Prediction of RUL and SOH for Lithium-Ion Batteries Based on WNN-UPF Combined Model","Chinese Journal of Electronics","30(1): 26–35","SCI","https://doi.org/10.1049/cje.2020.10.012"],
+
+  [2020,"j","Yanru Yang, Jie Wen*, Yuanhao Shi, Zehui Zhang and Wenhai Liu","Remaining Useful Life Prediction for Lithium-Ion Battery Based on CEEMDAN and SVR","Journal of Electronic Measurement and Instrumentation","34(12): 197–205",""],
+  [2020,"c","Mengwei Li, Yuanhao Shi*, Fangshu Cui, Jie Wen and Jianchao Zeng","Research on Gray Prediction of Heated Surface Combining Empirical Mode Decomposition and Long Short-term Memory Network","The 16th IEEE International Conference on Control, Automation, Robotics and Vision (ICARCV)","Shenzhen, 12.13–12.15","EI","https://doi.org/10.1109/ICARCV50220.2020.9305412"],
+  [2020,"j","Jie Wen*, Yuanhao Shi, Xiaoqiong Pang, Jianfang Jia and Jianchao Zeng*","Rapid Stabilization of Time-Delay Stochastic Quantum Systems based on Continuous Measurement Feedback","Journal of the Franklin Institute","357(12): 7515–7536","SCI","https://doi.org/10.1016/j.jfranklin.2020.05.016"],
+  [2020,"j","Jianfang Jia*, Jianyu Liang, Yuanhao Shi, Jie Wen, Xiaoqiong Pang and Jianchao Zeng","SOH and RUL Prediction of Lithium-Ion Batteries Based on Gaussian Process Regression with Indirect Health Indicators","Energies","13(2): 375","SCI","https://doi.org/10.3390/en13020375"],
+
+  [2019,"j","Yuanhao Shi*, Qiang Li, Jie Wen, Fangshu Cui, Xiaoqiong Pang, Jianfang Jia, Jianchao Zeng and Jingcheng Wang","Soot Blowing Optimization for Frequency in Economizers to Improve Boiler Performance in Coal-Fired Power Plant","Energies","12(12): 2901","SCI","https://doi.org/10.3390/en12152901"],
+  [2019,"j","Xiaoqiong Pang*, Rui Huang, Jie Wen, Yuanhao Shi, Jianfang Jia and Jianchao Zeng","A Lithium-Ion Battery RUL Prediction Method Considering the Capacity Regeneration Phenomenon","Energies","12(12): 2247","SCI","https://doi.org/10.3390/en12122247"],
+  [2019,"j","Xiaoqiong Pang*, Zhuqing Wang, Jianchao Zeng, Jianfang Jia, Yuanhao Shi and Jie Wen","Prediction for the Remaining Useful Life of Lithium Battery Based on PCA-NARX","Transactions of Beijing Institute of Technology","39(4): 406–412","EI"],
+  [2019,"j","Yuanhao Shi*, Jie Wen, Fangshu Cui and Jingcheng Wang","An Optimization Study on Soot-Blowing of Air Preheaters in Coal-Fired Power Plant Boilers","Energies","12(5): 958","SSCI","https://doi.org/10.3390/en12050958"],
+  [2019,"j","Jie Wen*, Yuanhao Shi, Xiaoqiong Pang, Jianfang Jia and Jianchao Zeng*","Optimization of Boiler Soot Blowing Based on Hamilton-Jacobi-Bellman Equation","IEEE Access","7(1): 20850–20862","SCI","https://doi.org/10.1109/ACCESS.2019.2897362"],
+
+  [2018,"j","Jie Wen*, Yuanhao Shi and Xiaonong Lu","Stabilizing a Class of Mixed States for Stochastic Quantum Systems via Switching Control","Journal of the Franklin Institute","355(5): 2562–2582","SCI","https://doi.org/10.1016/j.jfranklin.2018.01.031"],
+  [2018,"j","Zhuqing Wang*, Xiaoqiong Pang, Rui Huang, Jianfang Jia, Yuanhao Shi and Jie Wen","KPCA-ANFIS based Remaining Useful Life Prediction of Lithium-ion Battery","Journal of Electronic Measurement and Instrumentation","32(10): 26–32",""],
+  [2018,"c","Jie Wen*, Yuanhao Shi, Xiaoqiong Pang, Jianfang Jia and Jianchao Zeng*","Optimal Soot Blowing Strategies in Boiler Systems with Variable Steam Flow","The 37th Chinese Control Conference (CCC)","Wuhan, 7.25–8.27","EI","https://doi.org/10.23919/ChiCC.2018.8484204"],
+  [2018,"c","Yuanhao Shi*, Jie Wen, Xiaoqiong Pang, Jianfang Jia, Fangshu Cui, Jianchao Zeng and Jingcheng Wang","Preventive Soot Blowing Strategy based on State of Health Prediction for Coal-fired Power Plant Boiler","The 37th Chinese Control Conference (CCC)","Wuhan, 7.25–8.27","EI","https://doi.org/10.23919/ChiCC.2018.8484036"],
+
+  [2017,"j","Jie Wen*, Yuanhao Shi and Xiaonong Lu","Stabilizing a Rotary Inverted Pendulum Based on Logarithmic Lyapunov Function","Journal of Control Science and Engineering","2017: 4091302","EI","https://doi.org/10.1155/2017/4091302"],
+  [2017,"j","Yuedong Wang, Du Lin, Hao Xian, Jie Wen and Wei Liang","Research on the Control Method of Aeroengine Based on Lyapunov Function","Sci-tech Innovation and Productivity","281: 110–113","","https://doi.org/10.3969/j.issn.1674-9146.2017.06.110"],
+  [2017,"c","Yuanhao Shi*, Jie Wen and Jingcheng Wang","Prediction Model of Ash Fouling for Air Preheaters in Coal-fired Power Plant Boiler","The 28th Chinese Process Control Conference (CPCC)","Chongqing, 7.30–8.01",""],
+  [2017,"c","Shuang Cong*, Jie Wen, Fangfang Meng and Kezhi Li","Global Stabilization of Mixed-states for Stochastic Quantum Systems via Switching Control","The 20th World Congress of the International Federation of Automatic Control (IFAC)","Toulouse, 7.09–7.14","EI","https://doi.org/10.1016/j.ifacol.2017.08.2001"],
+  [2017,"c","Jie Wen*, Yuanhao Shi and Xiaonong Lu","Stabilizing a Rotary Inverted Pendulum by Lyapunov Stability Theorem","The 29th Chinese Control and Decision Conference (CCDC)","Chongqing, 5.28–5.30","EI","https://doi.org/10.1109/CCDC.2017.7978173"],
+  [2017,"c","Yuanhao Shi*, Jingcheng Wang and Jie Wen","On-line Monitoring of Ash Fouling for Air Pre-Heaters in Coal-fired Power Plant Boiler","The 29th Chinese Control and Decision Conference (CCDC)","Chongqing, 5.28–5.30","EI","https://doi.org/10.1109/CCDC.2017.7978734"],
+
+  [2016,"j","Shuang Cong*, Jie Wen, Sen Kuang and Fangfang Meng","Global Stabilization Control of Stochastic Quantum Systems","Science China Information Sciences","59(11): 112502","SCI","https://doi.org/10.1007/s11432-015-0911-7"],
+  [2016,"j","Jie Wen and Shuang Cong*","Preparation of Quantum Gates for Open Quantum Systems by Lyapunov Control Method","Open Systems & Information Dynamics","23(1): 1650005","SCI","https://doi.org/10.1142/S1230161216500050"],
+  [2016,"c","Shuang Cong*, Jie Wen, Sen Kuang and Fangfang Meng","Global Stabilization of an Eigenstate for Stochastic Quantum Systems","IEEE International Conference on Control & Automation (ICCA)","Kathmandu, 6.01–6.03","EI","https://doi.org/10.1109/ICCA.2016.7505405"],
+
+  [2014,"j","Shuang Cong*, Jie Wen and Xubo Zou","Comparison of Time Optimal Control for Two Level Quantum Systems","Journal of Systems Engineering and Electronics","25(1): 95–103","SCI","https://doi.org/10.1109/JSEE.2014.00011"],
+  [2014,"j","Shuang Cong*, Longzhen Hu, Jingxue Xue and Jie Wen","Characteristic Analysis of Stochastic Open Quantum Systems via Lyapunov-based Control","Science & Technology Review","32(22): 15–22","","https://doi.org/10.3981/j.issn.1000-7857.2014.22.001"],
+  [2014,"c","Jie Wen and Shuang Cong*","Lyapunov-based Control for the Operator Preparation in Markovian Open Quantum Systems","IEEE International Conference on Information and Automation (ICIA)","Hailar, 7.28–7.30","EI","https://doi.org/10.1109/ICInfA.2014.6932658"],
+  [2012,"c","Jie Wen, Shuang Cong* and Xubo Zou","Realization of Quantum Hadamard Gate Based on Lyapunov Method","The 10th World Congress on Intelligent Control and Automation (WCICA)","Beijing, 7.06–7.08","EI","https://doi.org/10.1109/WCICA.2012.6359443"],
+  [2011,"c","Jie Wen and Shuang Cong*","Transfer from Arbitrary Pure State to Target Mixed State for Quantum Systems","The 18th World Congress of the International Federation of Automatic Control (IFAC)","Milano, 8.28–9.02","EI","https://doi.org/10.3182/20110828-6-IT-1002.00389"]
+];
+
+/* ============================================================
+   Render publications
+   ============================================================ */
+const state = { type: "all", year: "all", q: "" };
+const listEl = document.getElementById("pubList");
+const countEl = document.getElementById("pubCount");
+const yearEl = document.getElementById("yearFilter");
+const segEl = document.getElementById("typeSeg");
+const searchEl = document.getElementById("pubSearch");
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const fmtAuthors = (a) => esc(a)
+  .replace(/\*/g, '<sup class="mark">∗</sup>')
+  .replace(/#/g, '<sup class="mark">#</sup>')
+  .replace(/Jie Wen/g, '<span class="me">Jie Wen</span>');
+const badges = (idx) => idx.split(",").map(t => t.trim()).filter(Boolean)
+  .map(t => `<span class="badge ${t.toLowerCase()}">${esc(t)}</span>`).join("");
+
+function render(){
+  const q = state.q.trim().toLowerCase();
+  const rows = PUBS.filter(p => {
+    if (state.type !== "all" && p[1] !== state.type) return false;
+    if (state.year !== "all" && String(p[0]) !== String(state.year)) return false;
+    if (q && !(p[2] + " " + p[3] + " " + p[4]).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (!rows.length) {
+    listEl.innerHTML = `<p class="pub-empty">${isZH() ? "没有符合条件的论文，清空搜索或换一个年份试试。" : "No papers match this filter. Try clearing the search or choosing another year."}</p>`;
+    countEl.innerHTML = isZH() ? `显示 <b>0</b> / 共 ${PUBS.length} 篇` : `Showing <b>0</b> of ${PUBS.length}`;
+    return;
+  }
+
+  /* group by year, keep the source order (newest first) */
+  const groups = [];
+  rows.forEach(p => {
+    const last = groups[groups.length - 1];
+    if (last && last.year === p[0]) last.items.push(p);
+    else groups.push({ year: p[0], items: [p] });
+  });
+
+  listEl.innerHTML = groups.map(g => `
+    <section class="pub-group">
+      <div class="pub-group-head">
+        <h3 class="pub-year-num">${g.year}</h3>
+        <span class="pub-year-count">${g.items.length}${isZH() ? " 篇" : (g.items.length === 1 ? " paper" : " papers")}</span>
+      </div>
+      <ol class="pub-items">
+        ${g.items.map((p, i) => `
+          <li class="pub">
+            <span class="pub-idx">${String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <p class="pub-authors">${fmtAuthors(p[2])}</p>
+              <p class="pub-title">${p[7] ? `<a class="pub-link" href="${esc(p[7])}" target="_blank" rel="noopener">${esc(p[3])}</a>` : esc(p[3])}</p>
+              <p class="pub-venue"><em>${esc(p[4])}</em>, ${esc(p[5])}</p>
+              <div class="pub-meta">
+                ${p[6] ? `<div class="pub-badges">${badges(p[6])}</div>` : ""}
+                <button class="cite-btn" type="button" data-cite="${PUBS.indexOf(p)}" aria-label="${isZH() ? "引用此文献" : "Cite this paper"}">BibTeX</button>
+              </div>
+            </div>
+          </li>`).join("")}
+      </ol>
+    </section>`).join("");
+
+  countEl.innerHTML = isZH() ? `显示 <b>${rows.length}</b> / 共 ${PUBS.length} 篇` : `Showing <b>${rows.length}</b> of ${PUBS.length}`;
+}
+
+/* year chips */
+const years = [...new Set(PUBS.map(p => p[0]))];
+yearEl.innerHTML = `<button type="button" data-year="all" class="on">${isZH() ? "全部" : "ALL"}</button>` +
+  years.map(y => `<button type="button" data-year="${y}">${y}</button>`).join("");
+
+yearEl.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  yearEl.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  state.year = b.dataset.year;
+  render();
+});
+segEl.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  segEl.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  state.type = b.dataset.type;
+  render();
+});
+searchEl.addEventListener("input", () => { state.q = searchEl.value; render(); });
+render();
+
+/* ============================================================
+   BibTeX: 每篇论文一键生成并复制引用
+   ============================================================ */
+const BIB_KEYS = new Map();
+function bibKey(p){
+  if (BIB_KEYS.has(p)) return BIB_KEYS.get(p);
+  const rawFirst = p[2].split(",")[0].replace(/[*#]/g, "").trim();
+  const family = (rawFirst.split(/\s+/).pop() || "ref").toLowerCase().replace(/[^a-z]/g, "");
+  const word = ((p[3].match(/[A-Za-z]{3,}/g) || ["paper"])[0]).toLowerCase();
+  const base = family + p[0] + word;
+  const used = new Set(BIB_KEYS.values());
+  let key = base, n = 0;
+  while (used.has(key)) { n += 1; key = base + String.fromCharCode(96 + n); }
+  BIB_KEYS.set(p, key);
+  return key;
+}
+function bibtex(p){
+  const names = p[2].split(/\s*,\s*|\s+and\s+/).map(x => x.replace(/[*#]/g, "").trim()).filter(Boolean);
+  const fmt = name => {
+    const parts = name.replace(/\s+/g, " ").split(" ");
+    const fam = parts.pop();
+    return parts.length ? fam + ", " + parts.join(" ") : fam;
+  };
+  const isJ = p[1] === "j";
+  const fields = [["author", names.map(fmt).join(" and ")], ["title", p[3]]];
+  if (isJ){
+    const m = /^([0-9]+)(?:\(([^)]+)\))?\s*:\s*(.+)$/.exec(p[5] || "");
+    fields.push(["journal", p[4]], ["year", String(p[0])]);
+    if (m){
+      fields.push(["volume", m[1]]);
+      if (m[2]) fields.push(["number", m[2]]);
+      fields.push(["pages", m[3].replace(/\s*[–—-]\s*/g, "--")]);
+    } else if (p[5]) {
+      fields.push(["note", p[5]]);
+    }
+  } else {
+    fields.push(["booktitle", p[4]], ["year", String(p[0])]);
+    if (p[5]) fields.push(["address", p[5].split(",")[0].trim()]);
+  }
+  const doi = p[7] && /doi\.org\//.test(p[7]) ? p[7].replace(/^.*doi\.org\//, "") : null;
+  if (doi) fields.push(["doi", doi]);
+  const wrap = (k, v) => {
+    const head = "  " + (k + " ").padEnd(10) + "= {";
+    const indent = " ".repeat(head.length);
+    const out = [];
+    let line = head, first = true;
+    v.split(/\s+/).filter(Boolean).forEach(w => {
+      const add = first ? w : " " + w;
+      if (!first && line.length + add.length + 1 > 78){ out.push(line); line = indent + w; }
+      else line += add;
+      first = false;
+    });
+    out.push(line + "}");
+    return out.join("\n");
+  };
+  const body = fields.map(([k, v]) => wrap(k, v)).join(",\n");
+  return (isJ ? "@article" : "@inproceedings") + "{" + bibKey(p) + ",\n" + body + "\n}";
+}
+
+const citeModal = document.getElementById("citeModal");
+const citeCode = document.getElementById("citeCode");
+const citeCopy = document.getElementById("citeCopy");
+const citeCloseBtn = citeModal.querySelector(".cite-close");
+const citeToast = document.getElementById("citeToast");
+let citeCurrent = "";
+let citeLastFocus = null;
+let toastTimer = 0;
+
+function openCite(index){
+  const p = PUBS[index];
+  if (!p) return;
+  citeCurrent = bibtex(p);
+  citeCode.textContent = citeCurrent;
+  citeLastFocus = document.activeElement;
+  citeModal.classList.add("open");
+  citeModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  citeCopy.focus();
+}
+function closeCite(){
+  citeModal.classList.remove("open");
+  citeModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (citeLastFocus && citeLastFocus.focus) citeLastFocus.focus();
+}
+function toast(msg){
+  citeToast.textContent = msg;
+  citeToast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => citeToast.classList.remove("show"), 1600);
+}
+async function copyCite(){
+  try {
+    await navigator.clipboard.writeText(citeCurrent);
+  } catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = citeCurrent;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+  }
+  toast(isZH() ? "已复制 BibTeX" : "BibTeX copied");
+}
+
+listEl.addEventListener("click", e => {
+  const b = e.target.closest(".cite-btn");
+  if (!b) return;
+  openCite(Number(b.dataset.cite));
+});
+citeModal.addEventListener("click", e => { if (e.target.closest("[data-cite-close]")) closeCite(); });
+citeCopy.addEventListener("click", copyCite);
+citeCode.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "c") { e.preventDefault(); copyCite(); } });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && citeModal.classList.contains("open")) closeCite();
+});
+
+/* ============================================================
+   Journals reviewed
+   ============================================================ */
+const JOURNALS = ["Automatica","IEEE Journal on Selected Areas in Communications","IEEE Transactions on Systems, Man and Cybernetics: Systems","IEEE Network","IEEE Transactions on Cybernetics","IEEE Transactions on Transportation Electrification","IEEE Transactions on Instrumentation & Measurement","eTransportation","Applied Energy","Renewable and Sustainable Energy Reviews","Reliability Engineering & System Safety","Information Fusion","Energy","Expert Systems with Applications","Advanced Engineering Informatics","Engineering Applications of Artificial Intelligence","Applied Mathematical Modelling","Electrochimica Acta","Green Energy and Intelligent Transportation","Chemical Engineering Science","Journal of Power Sources","International Journal of Robust and Nonlinear Control","Energy and AI","International Journal of Fatigue","Journal of the Franklin Institute","Journal of Energy Storage","Measurement","Journal of The Electrochemical Society","Results in Engineering","International Journal of Electrical Power and Energy Systems","Journal of Traffic and Transportation Engineering (English Edition)","Energy Conversion and Management: X","IEEE Sensors Journal","Measurement Science and Technology","Journal of Physics D: Applied Physics","Energy Sources, Part A","Heliyon","IET Control Theory & Applications","Proceedings of the Institution of Mechanical Engineers, Part D","Scientific Reports","Cleaner Energy Systems","IEEE Access","Global Energy Interconnection","Telematics and Informatics Reports","Batteries","Numerical Heat Transfer, Part A: Applications","Sensors","Sustainability","Franklin Open","Automatika","TELKOMNIKA","Asia-Pacific Journal of Chemical Engineering","Mathematical Problems in Engineering","Canadian Journal of Chemical Engineering","Journal of Measurement Science and Instrumentation","Journal of Computational Methods in Sciences and Engineering","British Journal of Mathematics & Computer Science","Asian Research Journal of Mathematics","International Journal of Computing and Digital Systems"];
+
+const jItems = document.getElementById("jItems");
+jItems.innerHTML = JOURNALS.map(j => `<span class="tag">${esc(j)}</span>`).join("");
+document.getElementById("jCount").textContent = "· " + JOURNALS.length + " titles";
+const jPack = document.getElementById("jPack");
+const jToggle = document.getElementById("jToggle");
+jToggle.addEventListener("click", () => {
+  const open = jPack.classList.toggle("open");
+  jToggle.setAttribute("aria-expanded", String(open));
+  jToggle.innerHTML = open ? "Show less ↑" : "Show all journals ↓";
+});
+
+/* ============================================================
+   Chrome: sticky bar, scroll spy, reveal
+   ============================================================ */
+const bar = document.getElementById("topbar");
+const onScroll = () => bar.classList.toggle("scrolled", window.scrollY > 8);
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+const links = [...document.querySelectorAll(".nav a")];
+const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+sections.forEach(s => spy.observe(s));
+
+/* reveal 已改为静态呈现：全部内容首屏即绘制，避免长页面下半部空白 */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ============================================================
+   Bilingual layer (EN / 中文)
+   ============================================================ */
+const ZH = {
+  /* nav & sections */
+  "Education":"学历","Research":"研究","Publications":"论文","Grants":"项目","Teaching":"教学","Service":"服务",
+  "Academic Service":"学术服务","Education & Appointments":"学历与任职",
+  /* hero */
+  "North University of China":"中北大学","Jie Wen":"温杰",
+  "Associate Professor":"副教授","Associate Professor & Master's Supervisor":"副教授、硕士生导师",
+  ", School of Electrical and Control Engineering":"，电气与控制工程学院",
+  "Group of Control Theory and Artificial Intelligence":"控制理论与人工智能研究组",
+  "Download CV":"下载简历","Email":"邮箱","Homepage":"个人主页",
+  "Profile":"资料","Position":"职称","Affiliation":"单位","Address":"地址",
+  "Phone":"电话","Gmail":"Gmail","ORCID":"ORCID",
+  "North University of China, School of Electrical and Control Engineering":"中北大学 电气与控制工程学院",
+  "No. 3, XueYuan Road, Taiyuan 030051, Shanxi, China":"山西省太原市学院路 3 号，030051",
+  "Peer-reviewed papers":"同行评审论文","SCI corresponding-author papers":"SCI 通讯作者论文",
+  "Granted patents":"授权专利","Research projects":"科研项目",
+  /* education & appointments */
+  "Education":"学历","Appointments":"任职",
+  "Ph.D., Control Science and Engineering":"博士，控制科学与工程",
+  "B.S., Automation":"学士，自动化",
+  "University of Science and Technology of China · 2010–2015":"中国科学技术大学 · 2010–2015",
+  "University of Science and Technology of China · 2006–2010":"中国科学技术大学 · 2006–2010",
+  "Lecturer":"讲师",
+  "North University of China · Dec 2024 – present":"中北大学 · 2024.12 至今",
+  "School of Electrical and Control Engineering · Jul 2017 – Dec 2024":"电气与控制工程学院 · 2017.07–2024.12",
+  "School of Computer Science and Control Engineering · Jun 2015 – Jun 2017":"计算机与控制工程学院 · 2015.06–2017.06",
+  /* research */
+  "Research area 01":"研究方向 01","Research area 02":"研究方向 02",
+  "Quantum Systems Control":"量子系统控制","Prognostics & Health Management":"故障预测与健康管理",
+  "Global stabilization of eigenstates and mixed states for spin systems":"自旋系统本征态与混合态的全局镇定",
+  "Rapid stabilization of time-delay stochastic quantum systems via continuous measurement feedback":"基于连续测量反馈的时滞随机量子系统快速镇定",
+  "Gate preparation for open quantum systems by Lyapunov methods":"基于 Lyapunov 方法的开放量子系统量子门制备",
+  "Incremental-capacity and multi-feature fusion models for SOH estimation":"面向健康状态估计的增量容量与多特征融合模型",
+  "Time-frequency domain adaptation across battery operating conditions":"跨电池工况的时频域自适应",
+  "HJB-equation and state-of-health driven soot-blowing strategies for boilers":"基于 HJB 方程与健康状态的锅炉吹灰策略",
+  "Methods":"方法",
+  /* publications */
+  "Papers in total":"论文总数","First / corresponding author":"第一/通讯作者","SCI corresponding author":"SCI 通讯作者",
+  "Type":"类型","All":"全部","Journals":"期刊","Conferences":"会议","Year":"年份",
+  "* corresponding author":"* 通讯作者","# equal contribution":"# 共同一作",
+  "SCI / EI as indexed in the source CV":"SCI / EI 依据原始简历标注",
+  "Monograph · 2024":"专著 · 2024","Stabilization of Stochastic Quantum Systems":"随机量子系统镇定",
+  "(in Chinese)":"（中文）","Jie Wen · Harbin Institute of Technology Press, Aug 2024":"温杰 · 哈尔滨工业大学出版社，2024.08",
+  /* grants */
+  "Principal Investigator":"主持","Participant":"参与",
+  "6 projects · ¥450,000":"6 项 · 共 45 万元","5 projects":"5 项",
+  "Natural Science Foundation of Shanxi Province, Project 202403021211088":"山西省自然科学基金（面上项目 202403021211088）",
+  "North University of China, Discipline Building Project":"中北大学学科建设项目",
+  "Scientific and Technological Innovation Programs of Higher Education Institutions in Shanxi, Project 2019L0583":"山西省高等学校科技创新项目（2019L0583）",
+  "Natural Science Foundation of Shanxi Province, Project 201801D221208":"山西省自然科学基金（青年项目 201801D221208）",
+  "Science Foundation of North University of China, Project 2017O25":"中北大学自然科学基金（2017O25）",
+  "North University of China, Start-up Grant, Project 20150057":"中北大学科研启动基金（20150057）",
+  "National Natural Science Foundation of China, Project 61803350 · PI: Prof. Wenyao LIU":"国家自然科学基金（61803350）· 负责人：Wenyao LIU 教授",
+  "Natural Science Foundation of Shanxi Province, Project 201801D121159 · PI: Assoc. Prof. Yuanhao SHI":"山西省自然科学基金（201801D121159）· 负责人：Yuanhao SHI 副教授",
+  "National Natural Science Foundation of China, Project 61573330 · PI: Prof. Shuang CONG":"国家自然科学基金（61573330）· 负责人：Shuang CONG 教授",
+  "Science Foundation of North University of China, Project 2016032 · PI: Assoc. Prof. Yuanhao SHI":"中北大学自然科学基金（2016032）· 负责人：Yuanhao SHI 副教授",
+  "National Natural Science Foundation of China, Project 51275500 · PI: Prof. Weiwei SHANG":"国家自然科学基金（51275500）· 负责人：Weiwei SHANG 教授",
+  /* teaching */
+  "Deep Machine Learning":"深度学习","MATLAB Language and Its Application":"MATLAB 语言及应用",
+  "Machine Learning and Its Application":"机器学习及应用","Modern Control Theory":"现代控制理论",
+  "Foundation of System Modeling and Identification":"系统建模与辨识基础","MATLAB Programming":"MATLAB 程序设计",
+  "System Modeling and Identification":"系统建模与辨识","Numerical Simulation of Control Systems":"控制系统数值仿真",
+  "System Identification":"系统辨识","Operational Research":"运筹学",
+  "Electric Motor and Driving (SIIT)":"电机与拖动（SIIT）","System Engineering":"系统工程",
+  "Advanced Control Theory":"高等控制理论","Optimal Control":"最优控制","Computational Methods (SIIT)":"计算方法（SIIT）",
+  /* service */
+  "Editorial & review roles":"编委与审稿","Conference service":"会议服务","Journals reviewed":"审稿期刊",
+  "SHOW ALL JOURNALS ↓":"展开全部期刊 ↓","Show all journals ↓":"展开全部期刊 ↓",
+  "National Undergraduate Thesis (Design) Random Inspection":"全国本科毕业论文（设计）抽检",
+  "Review expert, Ministry of Education":"教育部评审专家",
+  "Outstanding Reviewer, Journal of Measurement Science and Instrumentation":"《Journal of Measurement Science and Instrumentation》优秀审稿人",
+  "Reviewer, Mathematical Reviews":"《Mathematical Reviews》评论员",
+  "American Mathematical Society · No. 179743":"美国数学学会 · No. 179743",
+  "Reviewer for Automatica, IEEE SMC, IEEE Transactions on Cybernetics, RESS, Applied Energy, Energy":"Automatica、IEEE SMC、IEEE TCYB、RESS、Applied Energy、Energy 审稿人",
+  "TPC Member, IEEE GLOBECOM — SAC: Reconfigurable Intelligent Surfaces & Smart Environments":"TPC 委员，IEEE GLOBECOM — SAC: Reconfigurable Intelligent Surfaces & Smart Environments",
+  "TPC Member, IEEE ICC — 2nd Workshop on Intelligent Movable and Reconfigurable Antennas":"TPC 委员，IEEE ICC — 2nd Workshop on Intelligent Movable and Reconfigurable Antennas",
+  "Also TPC Member, IEEE GLOBECOM and IEEE ICC (SAC: Quantum Communications)":"同时为 TPC 委员：IEEE GLOBECOM、IEEE ICC（SAC: Quantum Communications）",
+  "TPC Member, IEEE ICC — Sixth Workshop on Next Generation Antenna Technologies":"TPC 委员，IEEE ICC — Sixth Workshop on Next Generation Antenna Technologies",
+  "Also TPC Member, IEEE WCNC (WS-14) and IEEE ICC (SAC: Quantum)":"同时为 TPC 委员：IEEE WCNC (WS-14)、IEEE ICC（SAC: Quantum）",
+  "TPC Member, IEEE GLOBECOM — Workshop on RIS-Empowered 3GLS for 6G":"TPC 委员，IEEE GLOBECOM — Workshop on RIS-Empowered 3GLS for 6G",
+  "Also TPC Member, IEEE GLOBECOM and IEEE ICC (SAC: Quantum)":"同时为 TPC 委员：IEEE GLOBECOM、IEEE ICC（SAC: Quantum）",
+  "TPC Member, IEEE GLOBECOM and IEEE ICC — SAC: Quantum Communications and Computing":"TPC 委员：IEEE GLOBECOM、IEEE ICC — SAC: Quantum Communications and Computing",
+  "Session Chair, 32nd Chinese Process Control Conference (CPCC)":"分会场主席，32nd Chinese Process Control Conference (CPCC)",
+  "TPC Member, IEEE GLOBECOM and IEEE ICC (SAC: Quantum)":"TPC 委员：IEEE GLOBECOM、IEEE ICC（SAC: Quantum）",
+  "Session Co-Chair, 37th Chinese Control Conference (CCC)":"分会场联合主席，37th Chinese Control Conference (CCC)",
+  "TPC Member, IEEE GLOBECOM Workshop on Quantum Communications and Information Technology":"TPC 委员，IEEE GLOBECOM Workshop on Quantum Communications and Information Technology",
+  /* footer */
+  "Contact":"联系方式","Elsewhere":"其他","Curriculum Vitae (PDF)":"简历（PDF）",
+  "Back to top ↑":"返回顶部 ↑","Jie Wen · North University of China":"温杰 · 中北大学",
+  "Department of Automation":"自动化系","School of Electrical and Control Engineering":"电气与控制工程学院",
+  "No. 3, XueYuan Road, Taiyuan 030051, Shanxi, P. R. China":"山西省太原市学院路 3 号，030051",
+  "Phone: (+86) 185-3475-7170":"电话：(+86) 185-3475-7170",
+  "Last updated: 2026-12":"最后更新：2026-12"
+};
+
+function isZH(){ return document.documentElement.lang === "zh-CN"; }
+
+const langBtn = document.getElementById("langBtn");
+const origText = new WeakMap();
+const SKIP_SEL = ".pub, .tag, .badge, #jItems";
+
+function applyLang(lang){
+  const zh = lang === "zh";
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const el = node.parentElement;
+    if (!el || el.closest(SKIP_SEL)) return;
+    const raw = node.nodeValue;
+    const key = raw.trim();
+    if (!key) return;
+    if (!origText.has(node)) origText.set(node, raw);
+    const orig = origText.get(node);
+    if (!zh){ node.nodeValue = orig; return; }
+    if (Object.prototype.hasOwnProperty.call(ZH, key)){
+      node.nodeValue = raw.replace(key, ZH[key]);
+      return;
+    }
+    if (el.classList.contains("course-terms")){
+      node.nodeValue = raw.replace(/Spring\s+(\d{4})/g, "$1 春").replace(/Fall\s+(\d{4})/g, "$1 秋");
+    }
+  });
+  const setTxt = (id, zhTxt, enTxt) => {
+    const e = document.getElementById(id);
+    if (e) e.placeholder = zh ? zhTxt : enTxt;
+  };
+  setTxt("pubSearch", "搜索论文、作者或期刊…", "Search papers…");
+  langBtn.textContent = zh ? "EN" : "中文";
+  langBtn.setAttribute("aria-label", zh ? "Switch to English" : "切换到中文");
+  const allBtn = yearEl.querySelector('[data-year="all"]');
+  if (allBtn) allBtn.textContent = zh ? "全部" : "ALL";
+  const bk = document.getElementById("bookTitle");
+  if (bk) bk.textContent = zh ? bk.dataset.zh : bk.dataset.en;
+  citeCopy.textContent = zh ? "复制" : "Copy";
+  citeCloseBtn.textContent = zh ? "关闭" : "Close";
+  try { localStorage.setItem("wenjie-lang", zh ? "zh" : "en"); } catch(e){}
+  render();
+}
+
+langBtn.addEventListener("click", () => applyLang(isZH() ? "en" : "zh"));
+
+let savedLang = "en";
+try { savedLang = localStorage.getItem("wenjie-lang") || "en"; } catch(e){}
+applyLang(savedLang === "zh" ? "zh" : "en");
+
+</script>
+</body>
+</html>
